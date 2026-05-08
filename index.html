@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VKAM聚會美食</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 25%, #4ECDC4 50%, #FF6B6B 75%, #C44DFF 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .poster {
+            width: 600px;
+            background: linear-gradient(145deg, #FFFFFF 0%, #FFF8E7 100%);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.3),
+                0 0 0 8px #FFD700,
+                0 0 0 16px #FF6B6B;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .poster::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #FFE66D 30%, transparent 70%);
+            opacity: 0.5;
+        }
+        
+        .poster::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #4ECDC4 30%, transparent 70%);
+            opacity: 0.5;
+        }
+        
+        .title-section {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #FF6B6B, #FFE66D, #4ECDC4, #C44DFF);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGradient 3s ease infinite;
+            text-shadow: none;
+            letter-spacing: 5px;
+        }
+        
+        @keyframes titleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-top: 10px;
+            font-weight: 400;
+        }
+        
+        .event-info {
+            background: linear-gradient(145deg, #FF6B6B 0%, #FFE66D 50%, #4ECDC4 100%);
+            border-radius: 20px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .event-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: #FFF;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+        
+        .event-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .event-item {
+            background: rgba(255,255,255,0.95);
+            padding: 10px 18px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .event-item-icon {
+            font-size: 18px;
+        }
+        
+        .event-item-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .food-item {
+            background: linear-gradient(145deg, #FFF 0%, #FFF5E6 100%);
+            border-radius: 20px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 
+                0 4px 15px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid;
+        }
+        
+        .food-item:nth-child(1) { border-left-color: #FF6B6B; }
+        .food-item:nth-child(2) { border-left-color: #FFE66D; }
+        .food-item:nth-child(3) { border-left-color: #4ECDC4; }
+        .food-item:nth-child(4) { border-left-color: #C44DFF; }
+        .food-item:nth-child(5) { border-left-color: #FF9F43; }
+        .food-item:nth-child(6) { border-left-color: #5F27CD; }
+        .food-item:nth-child(7) { border-left-color: #00D2D3; }
+        .food-item:nth-child(8) { border-left-color: #FF6B6B; }
+        .food-item:nth-child(9) { border-left-color: #10AC84; }
+        
+        .food-emoji {
+            font-size: 32px;
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #FFF 0%, #F0F0F0 100%);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .food-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.3;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .decoration {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .dec-1 { top: 20px; left: 20px; }
+        .dec-2 { top: 20px; right: 20px; }
+        .dec-3 { bottom: 20px; left: 20px; }
+        .dec-4 { bottom: 20px; right: 20px; }
+        
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .sparkle:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 20%; right: 10%; animation-delay: 0.3s; }
+        .sparkle:nth-child(3) { top: 60%; left: 8%; animation-delay: 0.6s; }
+        .sparkle:nth-child(4) { top: 70%; right: 5%; animation-delay: 0.9s; }
+        .sparkle:nth-child(5) { top: 40%; left: 3%; animation-delay: 1.2s; }
+        .sparkle:nth-child(6) { top: 85%; right: 12%; animation-delay: 1.5s; }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="sparkles">
+            <span class="sparkle">✨</span>
+            <span class="sparkle">⭐</span>
+            <span class="sparkle">✨</span>
+            <span class="sparkle">⭐</span>
+            <span class="sparkle">✨</span>
+            <span class="sparkle">⭐</span>
+        </div>
+        
+        <div class="decoration dec-1">🎉</div>
+        <div class="decoration dec-2">🎊</div>
+        <div class="decoration dec-3">🎈</div>
+        <div class="decoration dec-4">🎁</div>
+        
+        <div class="title-section">
+            <h1 class="title">聚會美食</h1>
+            <p class="subtitle">✦ Delicious Party Menu ✦</p>
+        </div>
+        
+        <div class="event-info">
+            <div class="event-title">VKAM 聚會</div>
+            <div class="event-details">
+                <div class="event-item">
+                    <span class="event-item-icon">📅</span>
+                    <span class="event-item-text">2026年05月13日</span>
+                </div>
+                <div class="event-item">
+                    <span class="event-item-icon">⏰</span>
+                    <span class="event-item-text">14:30 開始</span>
+                </div>
+                <div class="event-item">
+                    <span class="event-item-icon">📍</span>
+                    <span class="event-item-text">10樓</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="food-grid">
+            <div class="food-item">
+                <div class="food-emoji">🥢</div>
+                <div class="food-name">酥炸春卷</div>
+            </div>
+            <div class="food-item">
+                <div class="food-emoji">🥔</div>
+                <div class="food-name">煙肉薯蓉球</div>
+            </div>
+            <div class="food-item">
+                <div class="food-emoji">🐟</div>
+                <div class="food-name">葡式馬介休球</div>
+            </div>
+            <div class="food-item">
+                <div class="food-emoji">🍗</div>
+                <div class="food-name">香草瑞士雞中翼</div>
+            </div>
+            <div class="food-item">
+                <div class="food-emoji">🥦</div>
+                <div class="food-name">草菇燴西蘭花</div>
+            </div>
+            <div class="food-item">
+                <div class="food-emoji">🥩</div>
+                <div class="food-name">沙嗲牛柳粒</div>
+            </div>
+            <div class="food-item">
+                <div class="food-emoji">🍖</div>
+                <div class="food-name">蜜汁豬脾仔伴薯角</div>
+            </div>
+            <div class="food-item">
+                <div class="food-emoji">🥗</div>
+                <div class="food-name">海蜇手撕雞</div>
+            </div>
+            <div class="food-item">
+                <div class="food-emoji">🍮</div>
+                <div class="food-name">木糠布甸</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p class="footer-text">🍽️ 美味佳餚 · 歡樂相聚 🍽️</p>
+        </div>
+    </div>
+</body>
+</html>
